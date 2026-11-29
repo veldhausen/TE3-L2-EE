@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vokabelreise nach Paris</title>
+<script>
+/* =====================================================================
+   VOKABELLISTE – nur diesen Block für eine neue Lektion austauschen.
+
+   fr    = so steht das Wort in der Liste        de  = deutsche Bedeutung
+   art   = Wortart (v Verb, n Nomen, a Adjektiv, x Sonstiges),
+           sorgt für passende falsche Antworten
+   forms = was beim Übersetzen ins Französische gefragt wird
+           [deutsche Aufgabe, richtige Lösung(en)]
+   gap   = Minisatz: [französisch mit ___, deutsch, richtige Lösung]
+
+   Bei einer neuen Lektion auch id und title ändern.
+   ===================================================================== */
+const LEKTION = { id: "te3-l2-etape-e", title: "Tous ensemble 3 · Leçon 2 · Étape E" };
+const VOCAB = [
+  { fr:"seul, seule", de:"einzig", art:"a",
+    forms:[["einzig (männlich)",["seul"]], ["einzig (weiblich)",["seule"]]],
+    gap:["C'est mon ___ ami.", "Das ist mein einziger Freund.", "seul"] },
+  { fr:"entre", de:"zwischen", art:"x",
+    forms:[["zwischen",["entre"]]],
+    gap:["Léa est ___ Paul et Julie.", "Léa ist zwischen Paul und Julie.", "entre"] },
+  { fr:"un guide, une guide", de:"ein Fremdenführer, eine Fremdenführerin; ein Reiseführer, eine Reiseführerin", art:"n",
+    forms:[["ein Fremdenführer / Reiseführer",["un guide"]], ["eine Fremdenführerin / Reiseführerin",["une guide"]]],
+    gap:["Nous cherchons ___.", "Wir suchen einen Fremdenführer.", "un guide"] },
+  { fr:"connaître", de:"kennen", art:"v",
+    forms:[["kennen",["connaître"]]],
+    gap:["Tu ___ Paris ?", "Kennst du Paris?", "connais"] },
+  { fr:"partir", de:"weggehen; abfahren; starten", art:"v",
+    forms:[["weggehen; abfahren; starten",["partir"]]],
+    gap:["Nous voulons ___ à huit heures.", "Wir wollen um acht Uhr losfahren.", "partir"] },
+  { fr:"Quelle horreur !", de:"Wie schrecklich!; Wie ekelhaft!", art:"x",
+    forms:[["Wie schrecklich! / Wie ekelhaft!",["Quelle horreur !"]]],
+    gap:["Une araignée dans mon lit ! ___ !", "Eine Spinne in meinem Bett! Wie ekelhaft!", "Quelle horreur"] },
+  { fr:"heureusement", de:"zum Glück", art:"x",
+    forms:[["zum Glück",["heureusement"]]],
+    gap:["Il pleut, mais ___ j'ai un parapluie.", "Es regnet, aber zum Glück habe ich einen Regenschirm.", "heureusement"] },
+  { fr:"retourner (à)", de:"umkehren; zurückkehren (zu/nach)", art:"v",
+    forms:[["umkehren; zurückkehren",["retourner","retourner à","retourner (à)"]]],
+    gap:["Elle veut ___ à l'hôtel.", "Sie will zum Hotel zurückkehren.", "retourner"] },
+  { fr:"courageux, courageuse", de:"mutig", art:"a",
+    forms:[["mutig (männlich)",["courageux"]], ["mutig (weiblich)",["courageuse"]]],
+    gap:["Julie est très ___.", "Julie ist sehr mutig.", "courageuse"] },
+  { fr:"un homme", de:"ein Mann", art:"n",
+    forms:[["ein Mann",["un homme"]]],
+    gap:["Qui est cet ___ ?", "Wer ist dieser Mann?", "homme"] },
+  { fr:"sortir", de:"hinausgehen; ausgehen; aussteigen", art:"v",
+    forms:[["hinausgehen; ausgehen; aussteigen",["sortir"]]],
+    gap:["Ce soir, je ne veux pas ___.", "Heute Abend will ich nicht ausgehen.", "sortir"] },
+  { fr:"c'étaient", de:"das waren", art:"x",
+    forms:[["das waren",["c'étaient"]]],
+    gap:["___ mes copains.", "Das waren meine Kumpel.", "C'étaient"] },
+  { fr:"un gendarme, une gendarme", de:"ein Polizist, eine Polizistin", art:"n",
+    forms:[["ein Polizist",["un gendarme"]], ["eine Polizistin",["une gendarme"]]],
+    gap:["Là-bas, il y a ___.", "Dort drüben ist eine Polizistin.", "une gendarme"] },
+  { fr:"rapide", de:"schnell", art:"a",
+    forms:[["schnell",["rapide"]]],
+    gap:["Ce train est très ___.", "Dieser Zug ist sehr schnell.", "rapide"] },
+  { fr:"dormir", de:"schlafen", art:"v",
+    forms:[["schlafen",["dormir"]]],
+    gap:["Le bébé ne veut pas ___.", "Das Baby will nicht schlafen.", "dormir"] },
+  { fr:"cette nuit", de:"heute Nacht", art:"x",
+    forms:[["heute Nacht",["cette nuit"]]],
+    gap:["___, il fait froid.", "Heute Nacht ist es kalt.", "Cette nuit"] },
+  { fr:"plutôt", de:"eher; vielmehr", art:"x",
+    forms:[["eher; vielmehr",["plutôt"]]],
+    gap:["Le film est ___ triste.", "Der Film ist eher traurig.", "plutôt"] }
+];
+/* ===================== Ende der Vokabelliste ===================== */
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: #1c2b4a; background: linear-gradient(#dcedff, #fdf3e6 70%);
+    font-family: -apple-system, "Avenir Next", "Trebuchet MS", sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 8px 12px 24px; }
+  header { text-align: center; }
+  h1 { margin: 4px 0 0; font-size: 26px; color: #1f4ea1; }
+  header small { color: #5a6782; }
+  h2 { margin: 6px 0 10px; font-size: 22px; }
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 5px 18px rgba(25,60,120,.14); padding: 16px; margin-top: 10px; text-align: center; }
+  #paris svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+  body.playing #paris { display: none; }
+  button {
+    font: inherit; font-size: 19px; cursor: pointer; border: 2px solid #b8c9ea; background: #fff; color: #1c2b4a;
+    border-radius: 14px; padding: 12px 16px; margin: 4px; min-height: 48px; touch-action: manipulation;
+  }
+  button:disabled { cursor: default; color: #8a93a8; }
+  button.main { background: #1f4ea1; border-color: #1f4ea1; color: #fff; font-weight: bold; }
+  button.small { font-size: 14px; padding: 6px 12px; min-height: 36px; }
+  button.right { background: #daf5de; border-color: #2e9e4f; color: #14461f; font-weight: bold; }
+  button.wrong { background: #ffe9d1; border-color: #e0862d; color: #6b3a08; }
+  .level { display: block; width: 100%; text-align: left; margin: 7px 0; }
+  .level span { display: block; font-size: 14px; color: #5a6782; }
+  .phase { margin: 14px 0 2px; font-weight: bold; text-align: left; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .options button { margin: 0; min-height: 68px; }
+  @media (max-width: 520px) { .options { grid-template-columns: 1fr; } }
+  .prompt { font-size: 30px; font-weight: bold; color: #1f4ea1; margin: 10px 0; line-height: 1.3; }
+  .sub { color: #5a6782; font-size: 17px; margin: 4px 0 10px; }
+  .bar { height: 12px; background: #e3e9f5; border-radius: 6px; overflow: hidden; }
+  .bar div { height: 100%; background: #2e9e4f; }
+  input[type=text] {
+    font: inherit; font-size: 26px; width: 100%; max-width: 520px; padding: 10px; text-align: center;
+    border: 3px solid #1f4ea1; border-radius: 12px; color: #1c2b4a;
+  }
+  .chars button { min-width: 48px; padding: 6px; margin: 3px; font-size: 22px; }
+  #feedback { font-size: 20px; line-height: 1.45; min-height: 30px; margin: 10px 0 4px; }
+  .solution { display: inline-block; background: #eef4ff; border-radius: 8px; padding: 2px 10px; font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  td, th { border-bottom: 1px solid #dde4f2; padding: 7px 6px; vertical-align: top; }
+  .result { font-size: 22px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>🥐 Vokabelreise nach Paris 🗼</h1><small id="subtitle"></small></header>
+  <div id="paris" class="card"></div>
+  <main id="stage" class="card"></main>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Stationen: erst verstehen (passiv), dann selbst anwenden (aktiv) ---------- */
+const LEVELS = [
+  { type:"readDe",  phase:1, name:"1 · Lesen und verstehen",  info:"Französisch lesen, deutsche Bedeutung antippen", sight:"Eiffelturm" },
+  { type:"hearDe",  phase:1, name:"2 · Hören und verstehen",  info:"Französisch hören, deutsche Bedeutung antippen", sight:"Triumphbogen" },
+  { type:"pickFr",  phase:2, name:"3 · Das richtige Wort",    info:"Deutsch lesen, französisches Wort antippen", sight:"Louvre-Pyramide" },
+  { type:"writeFr", phase:2, name:"4 · Selbst schreiben",     info:"Deutsch lesen, französisches Wort schreiben", sight:"Notre-Dame" },
+  { type:"gapFr",   phase:2, name:"5 · Im Satz",              info:"Das fehlende Wort im Minisatz schreiben", sight:"Sacré-Cœur" }
+];
+
+/* ---------- Spielstand (bleibt nur auf diesem Gerät) ---------- */
+const STORE = "vokabelreise-" + LEKTION.id;
+const fresh = () => ({ done:[], runs:{}, free:false });
+let state = fresh();
+try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+/* ---------- Hilfen ---------- */
+const stage = document.getElementById("stage");
+const $ = sel => stage.querySelector(sel);
+const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pickOne = a => a[Math.floor(Math.random()*a.length)];
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function btn(label, action, cls) {
+  const b = document.createElement("button");
+  b.type = "button"; b.innerHTML = label; b.className = cls || ""; b.onclick = action;
+  return b;
+}
+
+/* ---------- Vorlesen ---------- */
+const canSpeak = "speechSynthesis" in window;
+let voices = [];
+function loadVoices() { if (canSpeak) voices = speechSynthesis.getVoices(); }
+loadVoices();
+if (canSpeak) speechSynthesis.onvoiceschanged = loadVoices;
+function speak(text, slow) {
+  if (!canSpeak) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[()]/g,""));
+  u.lang = "fr-FR";
+  const french = voices.filter(v => v.lang.replace("_","-").toLowerCase() === "fr-fr");
+  const v = ["Thomas","Audrey","Aurélie","Marie","Google français"].map(n => french.find(x => x.name.startsWith(n))).find(Boolean) || french[0];
+  if (v) u.voice = v;
+  u.rate = slow ? 0.6 : 0.9;
+  speechSynthesis.speak(u);
+}
+function hearButtons(box, text) {
+  box.appendChild(btn("🔊 Anhören", () => speak(text)));
+  box.appendChild(btn("🐢 Langsam", () => speak(text, true)));
+}
+
+/* ---------- Antworten prüfen ---------- */
+const norm = s => s.normalize("NFC").toLowerCase().replace(/[’‘´`]/g,"'").replace(/\s*'\s*/g,"'")
+  .replace(/[.!?,;()]/g," ").replace(/\s+/g," ").trim();
+const noAccent = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+function distance(a, b) {
+  let row = [...Array(b.length+1).keys()];
+  for (let i=1;i<=a.length;i++) {
+    const next = [i];
+    for (let j=1;j<=b.length;j++) next[j] = Math.min(next[j-1]+1, row[j]+1, row[j-1] + (a[i-1]===b[j-1]?0:1));
+    row = next;
+  }
+  return row[b.length];
+}
+/* gibt null zurück, wenn richtig, sonst einen passenden Tipp */
+function diagnose(input, solutions, otherForms) {
+  const x = norm(input), sols = solutions.map(norm);
+  if (sols.includes(x)) return null;
+  if (otherForms.map(norm).includes(x)) return "Das ist die andere Form. Achte auf <b>männlich oder weiblich</b>.";
+  if (sols.some(s => noAccent(s) === noAccent(x))) return "Fast! Prüfe die <b>Akzente</b>.";
+  const article = /^(un|une|le|la) /;
+  for (const s of sols) {
+    if (article.test(s)) {
+      const noun = s.replace(article,"");
+      if (x === noun) return "Fast! Der <b>Artikel</b> fehlt.";
+      if (x.replace(article,"") === noun) return "Fast! Prüfe den <b>Artikel</b>: männlich oder weiblich?";
+    }
+  }
+  const squeeze = s => s.replace(/['\s-]/g,"");
+  if (sols.some(s => squeeze(s) === squeeze(x))) return "Fast! Prüfe <b>Apostroph und Leerzeichen</b>.";
+  if (sols.some(s => s.length > 3 && distance(s, x) === 1)) return "Fast! <b>Ein Buchstabe</b> stimmt noch nicht.";
+  return "Noch nicht richtig.";
+}
+const maskHint = s => s.split(" ").map(w => w[0] + " _".repeat(Math.max(w.replace(/[!?]/g,"").length-1, 0))).join(" &nbsp; ").trim();
+
+/* ---------- Paris-Bild: jede Station schaltet eine Sehenswürdigkeit frei ---------- */
+function paris() {
+  const on = i => state.done.includes(i);
+  const all = state.done.length === LEVELS.length;
+  const g = (i, color, shapes, x) => `<g fill="${on(i)?color:"none"}" stroke="${on(i)?"#27324a":"#8797b8"}" stroke-width="1.5" ${on(i)?"":'stroke-dasharray="4 3"'}>${shapes}</g>
+    <text x="${x}" y="188" text-anchor="middle" font-size="11" fill="${on(i)?"#1c2b4a":"#8797b8"}">${on(i)?LEVELS[i].sight:"?"}</text>`;
+  let s = `<svg viewBox="0 0 700 195" role="img" aria-label="${state.done.length} von ${LEVELS.length} Sehenswürdigkeiten freigeschaltet">
+    <rect width="700" height="195" fill="${all?"#1c2a5e":"#eaf4ff"}"/><rect y="170" width="700" height="25" fill="${all?"#f6ead2":"#e4e9d8"}"/>`;
+  s += g(0, "#8a6a4a", `<path d="M70 15 L77 70 Q90 130 118 170 L97 170 Q70 120 43 170 L22 170 Q50 130 63 70Z"/><rect x="52" y="105" width="36" height="7"/><rect x="60" y="66" width="20" height="6"/>`, 70);
+  s += g(1, "#e6cfa2", `<path fill-rule="evenodd" d="M165 80 H255 V170 H230 V135 Q210 105 190 135 V170 H165Z"/><rect x="160" y="68" width="100" height="12"/>`, 210);
+  s += g(2, "#9fd8ee", `<path d="M350 90 L405 170 H295Z"/><path d="M350 90 L335 170 M350 90 L365 170 M319 135 H381" fill="none"/>`, 350);
+  s += g(3, "#d9c7ae", `<path d="M440 70 H475 V170 H440Z M525 70 H560 V170 H525Z M475 105 H525 V170 H475Z"/><circle cx="500" cy="128" r="14" fill="${on(3)?"#5b6fb0":"none"}"/><path d="M490 170 V155 Q500 143 510 155 V170Z" fill="${on(3)?"#6b4a2f":"none"}"/>`, 500);
+  s += g(4, "#fbfaf4", `<path d="M590 170 V120 H690 V170Z"/><path d="M618 120 Q612 85 640 62 Q668 85 662 120Z M593 120 Q590 100 605 90 Q620 100 617 120Z M663 120 Q660 100 675 90 Q690 100 687 120Z"/><path d="M640 62 V48" fill="none"/>`, 640);
+  if (all) [[135,35],[290,45],[420,28],[580,35]].forEach(([x,y],i) =>
+    s += `<text x="${x}" y="${y}" font-size="${24 + i%2*8}">🎆</text>`);
+  return s + `</svg>`;
+}
+
+/* ---------- Bildschirme ---------- */
+function screen(html, playing) {
+  if (canSpeak) speechSynthesis.cancel();
+  document.body.classList.toggle("playing", !!playing);
+  document.getElementById("paris").innerHTML = paris();
+  stage.innerHTML = html;
+  window.scrollTo(0, 0);
+}
+const unlocked = i => state.free || i === 0 || state.done.includes(i-1) || state.done.includes(i);
+
+function home() {
+  screen(`<h2>Wohin geht die Reise?</h2><div class="sub">${state.done.length} von ${LEVELS.length} Sehenswürdigkeiten freigeschaltet</div><div id="list"></div><div id="tools"></div>`);
+  let phase = 0;
+  LEVELS.forEach((l, i) => {
+    if (l.phase !== phase) {
+      phase = l.phase;
+      $("#list").insertAdjacentHTML("beforeend", `<div class="phase">${phase === 1 ? "👀 Erst verstehen: Französisch → Deutsch" : "✍️ Dann selbst anwenden: Deutsch → Französisch"}</div>`);
+    }
+    const done = state.done.includes(i), run = state.runs[i], open = unlocked(i);
+    let status = l.info;
+    if (run) status = `Weitermachen: noch ${new Set(run.queue).size} Wörter`;
+    else if (done) status = `Geschafft! Nochmal üben?`;
+    const b = btn(`${done ? "⭐" : open ? "▶️" : "🔒"} ${l.name}<span>${status}</span>`, () => start(i), "level");
+    b.disabled = !open; b.dataset.level = i;
+    $("#list").appendChild(b);
+  });
+  const t = $("#tools");
+  t.appendChild(btn("📖 Wortliste ansehen", wordList, "small"));
+  if (!state.free) t.appendChild(btn("🔓 Alle Stationen öffnen", () => { state.free = true; save(); home(); }, "small"));
+  t.appendChild(btn("↺ Neu anfangen", () => {
+    if (confirm("Wirklich den ganzen Spielstand auf diesem Gerät löschen?")) { state = fresh(); save(); home(); }
+  }, "small"));
+}
+
+function wordList() {
+  screen(`<h2>Wortliste</h2><table><tr><th>Français</th><th>Deutsch</th><th></th></tr>${
+    VOCAB.map((v,i) => `<tr><td><b>${v.fr}</b></td><td>${v.de}</td><td><button class="small" data-say="${i}" aria-label="Anhören">🔊</button></td></tr>`).join("")
+  }</table><div id="back"></div>`, true);
+  stage.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(VOCAB[b.dataset.say].fr));
+  $("#back").appendChild(btn("🏠 Zur Übersicht", home, "main"));
+}
+
+function start(i) {
+  if (!state.runs[i]) state.runs[i] = { queue: shuffle([...VOCAB.keys()]), missed: [] };
+  save(); task(i);
+}
+
+/* falsche Antwortmöglichkeiten: möglichst aus derselben Wortart */
+function distractors(index, textOf) {
+  const right = textOf(VOCAB[index]);
+  const others = shuffle([...VOCAB.keys()].filter(k => k !== index));
+  others.sort((a,b) => (VOCAB[a].art === VOCAB[index].art ? 0 : 1) - (VOCAB[b].art === VOCAB[index].art ? 0 : 1));
+  return [...new Set(others.map(k => textOf(VOCAB[k])))].filter(t => t !== right).slice(0, 3);
+}
+
+let current = null;   // aktuelle Aufgabe
+
+function task(level) {
+  const run = state.runs[level], index = run.queue[0], word = VOCAB[index], type = LEVELS[level].type;
+  const open = new Set(run.queue).size, learned = VOCAB.length - open;
+  screen(`<div class="sub">${LEVELS[level].name} · ${learned} von ${VOCAB.length} Wörtern geschafft</div>
+    <div class="bar"><div style="width:${100*learned/VOCAB.length}%"></div></div>
+    <div id="question"></div><div id="answers"></div>
+    <div id="feedback" aria-live="polite"></div><div id="next"></div><div id="leave"></div>`, true);
+  $("#leave").appendChild(btn("⏸ Pause", home, "small"));
+  current = { level, index };
+
+  function advance(clean) {
+    run.queue.shift();
+    if (!clean) {
+      if (!run.missed.includes(index)) run.missed.push(index);
+      run.queue.splice(Math.min(3, run.queue.length), 0, index);   // kommt bald noch einmal
+    }
+    if (run.queue.length) { save(); task(level); } else finish(level);
+  }
+  function showNext(clean) {
+    const b = btn("Weiter ➜", () => advance(clean), "main");
+    b.id = "go";
+    $("#next").appendChild(b);
+    b.focus({ preventScroll: true });
+    b.scrollIntoView({ block: "nearest" });
+  }
+
+  if (type === "writeFr" || type === "gapFr") writeTask(type, word, showNext);
+  else chooseTask(type, index, word, showNext);
+}
+
+function chooseTask(type, index, word, showNext) {
+  const q = $("#question");
+  let prompt, textOf, spoken = word.fr;
+  if (type === "pickFr") {
+    prompt = word.de; textOf = v => v.fr;
+    q.innerHTML = `<div class="sub">Wie heißt das auf Französisch?</div><div class="prompt">${prompt}</div>`;
+  } else {
+    textOf = v => v.de;
+    q.innerHTML = type === "readDe"
+      ? `<div class="sub">Was bedeutet das?</div><div class="prompt" lang="fr">${word.fr}</div><div id="hear"></div>`
+      : `<div class="sub">👂 Hör zu. Was bedeutet das?</div><div id="hear"></div>`;
+    hearButtons($("#hear"), spoken);
+    if (type === "hearDe") {
+      const show = btn("Text zeigen", () => show.replaceWith(Object.assign(document.createElement("div"), { className:"prompt", textContent: word.fr })), "small");
+      $("#hear").appendChild(show);
+      if (!canSpeak) show.click(); else speak(spoken);
+    }
+  }
+  const box = $("#answers"); box.className = "options";
+  const right = textOf(word);
+  shuffle([right, ...distractors(index, textOf)]).forEach(text => {
+    const b = btn(esc(text), () => {
+      box.querySelectorAll("button").forEach(x => x.disabled = true);
+      const ok = text === right;
+      if (!ok) b.classList.add("wrong");
+      box.querySelector("[data-right]").classList.add("right");
+      $("#feedback").innerHTML = ok ? `✅ ${pickOne(["Très bien !","Super !","Bravo !","Excellent !"])}`
+        : `Noch nicht. Richtig ist: <span class="solution">${word.fr} = ${word.de}</span><br>Das Wort kommt gleich noch einmal.`;
+      if (type === "pickFr") speak(word.fr);
+      showNext(ok);
+    });
+    if (text === right) b.dataset.right = "1";
+    box.appendChild(b);
+  });
+}
+
+function writeTask(type, word, showNext) {
+  const q = $("#question");
+  let solutions, others = [], full;
+  if (type === "writeFr") {
+    const form = pickOne(word.forms);
+    solutions = form[1];
+    others = word.forms.filter(f => f !== form).flatMap(f => f[1]);
+    full = solutions[0];
+    q.innerHTML = `<div class="sub">Schreib auf Französisch. Nomen mit Artikel (un / une).</div><div class="prompt">${form[0]}</div>`;
+  } else {
+    const [fr, de, sol] = word.gap;
+    solutions = [sol];
+    full = fr.replace("___", sol);
+    q.innerHTML = `<div class="sub">Welches Wort fehlt?</div><div class="prompt" lang="fr">${fr}</div><div class="sub">${de}</div>`;
+  }
+  current.solutions = solutions;
+
+  const box = $("#answers");
+  box.innerHTML = `<form id="form" autocomplete="off">
+      <input type="text" id="input" lang="fr" aria-label="Deine Antwort" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      <div class="chars"></div><button type="submit" class="main">✔ Prüfen</button></form>`;
+  const input = $("#input");
+  ["é","è","ê","à","â","ç","î","ô","ù","û","'"].forEach(c => {
+    const b = btn(c, () => {
+      if (input.readOnly) return;
+      const a = input.selectionStart, z = input.selectionEnd;
+      input.value = input.value.slice(0,a) + c + input.value.slice(z);
+      input.focus(); input.setSelectionRange(a+1, a+1);
+    });
+    b.addEventListener("pointerdown", e => e.preventDefault());   // Tastatur bleibt offen
+    box.querySelector(".chars").appendChild(b);
+  });
+
+  let fails = 0, helped = false, solved = false;
+  const hintButton = btn("💡 Tipp", () => {
+    helped = true;
+    $("#feedback").innerHTML = `So fängt es an: <span class="solution">${maskHint(solutions[0])}</span>`;
+    input.focus();
+  }, "small");
+  box.appendChild(hintButton);
+
+  $("#form").onsubmit = e => {
+    e.preventDefault();
+    if (solved || !input.value.trim()) return;
+    const tip = diagnose(input.value, solutions, others);
+    if (tip === null) {
+      solved = true; input.readOnly = true; input.blur();
+      box.querySelectorAll("button").forEach(x => x.disabled = true);
+      const clean = fails === 0 && !helped;
+      $("#feedback").innerHTML = `✅ ${pickOne(["Très bien !","Super !","Bravo !","Excellent !"])} <span class="solution">${full}</span>` +
+        (clean ? "" : "<br>Das Wort kommt gleich noch einmal.");
+      speak(full);
+      showNext(clean);
+    } else {
+      fails++;
+      $("#feedback").innerHTML = tip + (fails >= 2
+        ? `<br>So ist es richtig: <span class="solution">${solutions[0]}</span><br>Schreib es einmal selbst.` : "");
+      input.focus();
+    }
+  };
+  input.focus({ preventScroll: true });
+}
+
+function finish(level) {
+  const missed = state.runs[level].missed.length;
+  delete state.runs[level];
+  const isNew = !state.done.includes(level);
+  if (isNew) state.done.push(level);
+  save();
+  const all = state.done.length === LEVELS.length;
+  const today = new Date().toLocaleDateString("de-DE");
+  screen(`<h2>${all ? "🎉 Tu es à Paris !" : "⭐ Station geschafft!"}</h2>
+    <div class="result"><b>${LEVELS[level].name}</b><br>
+    Alle ${VOCAB.length} Wörter geschafft, davon ${VOCAB.length - missed} gleich beim ersten Mal.<br>
+    <span class="sub">${LEKTION.title} · ${today}</span><br>
+    ${isNew ? `Neu in deinem Paris: <b>${LEVELS[level].sight}</b>` : "Gut wiederholt!"}</div><div id="controls"></div>`);
+  const c = $("#controls");
+  if (level + 1 < LEVELS.length && !state.done.includes(level+1)) c.appendChild(btn("Nächste Station ➜", () => start(level+1), "main"));
+  c.appendChild(btn("🏠 Zur Übersicht", home));
+}
+
+document.getElementById("subtitle").textContent = LEKTION.title;
+home();
+</script>
+</body>
+</html>
